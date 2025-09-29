@@ -19,4 +19,4 @@ const destroyer = new Ship("Destroyer", 3);
 const submarine = new Ship("Sub-Marine", 3);
 const patrolboat = new Ship ("Patrol-Boat", 2);
 
-console.log(carrier.getNameAndLength());
+export { carrier, battleship, destroyer, submarine, patrolboat };
