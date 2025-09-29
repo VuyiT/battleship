@@ -1,0 +1,21 @@
+{
+  "name": "battleship",
+  "version": "1.0.0",
+  "description": "This is a TDD project applied on the development of the game called Battleship",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VuyiT/battleship.git"
+  },
+  "keywords": [],
+  "author": "Avuyile Tiki",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/VuyiT/battleship/issues"
+  },
+  "homepage": "https://github.com/VuyiT/battleship#readme"
+}
