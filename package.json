@@ -4,7 +4,8 @@
   "description": "This is a TDD project applied on the development of the game called Battleship",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest",
+    "watch": "jest --watch *js"
   },
   "repository": {
     "type": "git",
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/VuyiT/battleship/issues"
   },
-  "homepage": "https://github.com/VuyiT/battleship#readme"
+  "homepage": "https://github.com/VuyiT/battleship#readme",
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
 }
