@@ -16,6 +16,13 @@ class Ship {
         const hitsScore = this.numberOfHits++;
         return hitsScore;
     }
+
+    isSunk() {
+        if (this.#length === this.hits()) {
+            return true;
+        }
+        return false;
+    }
 }
 
 const carrier = new Ship("Carrier", 5);
