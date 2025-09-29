@@ -11,6 +11,11 @@ class Ship {
     getNameAndLength() {
         return [this.#name, this.#length]
     }
+
+    hits() {
+        const hitsScore = this.numberOfHits++;
+        return hitsScore;
+    }
 }
 
 const carrier = new Ship("Carrier", 5);
@@ -20,3 +25,4 @@ const submarine = new Ship("Sub-Marine", 3);
 const patrolboat = new Ship ("Patrol-Boat", 2);
 
 export { carrier, battleship, destroyer, submarine, patrolboat };
+carrier.hits();
