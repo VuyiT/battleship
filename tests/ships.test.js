@@ -7,3 +7,13 @@ test("increase mockShip.numberOfHits to equal 1", () => {
    
     expect(mockShip.numberOfHits).toBe(1); 
 });
+
+test("turn mockShip.sunk to true", () => {
+    const mockHitsFn = jest.spyOn(mockShip, "hits");
+    
+    mockHitsFn.mockReturnValue(5);
+
+    mockShip.isSunk();
+
+    expect(mockShip.sunk).toBe(true);
+});
