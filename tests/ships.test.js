@@ -1,10 +1,9 @@
-import { carrier } from "../src/ships";
+import { Ship } from "../src/ships";
 
-test("this.numberOfHits of carrier will increase by 1", () => {
-    expect(carrier.hits()).toBe(1);
-});
+const mockShip = new Ship("Ship", 5);
 
-
-test("carrier.is sunk() equals true", () => {
-    expect(carrier.isSunk()).toBe(false);
+test("increase mockShip.numberOfHits to equal 1", () => {
+    mockShip.hits();
+   
+    expect(mockShip.numberOfHits).toBe(1); 
 });
