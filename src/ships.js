@@ -1,4 +1,4 @@
-class Ship {
+export class Ship {
     #name;
     #length;
     constructor(name, length) {
@@ -26,12 +26,3 @@ class Ship {
         return false;
     }
 }
-
-const carrier = new Ship("Carrier", 5);
-const battleship = new Ship("Battleship", 4);
-const destroyer = new Ship("Destroyer", 3);
-const submarine = new Ship("Sub-Marine", 3);
-const patrolboat = new Ship ("Patrol-Boat", 2);
-
-export { carrier, battleship, destroyer, submarine, patrolboat };
-carrier.hits();
