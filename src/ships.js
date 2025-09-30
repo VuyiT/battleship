@@ -19,8 +19,10 @@ class Ship {
 
     isSunk() {
         if (this.#length === this.hits()) {
+            this.sunk = true;
             return true;
         }
+        this.sunk = false;
         return false;
     }
 }
