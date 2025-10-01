@@ -12,6 +12,14 @@ export class Ship {
         return [this.#name, this.#length]
     }
 
+    getLength() {
+        return this.#length;
+    }
+
+    getName() {
+        return this.#name;
+    }
+
     hits() {
         const hitsScore = this.numberOfHits++;
         return hitsScore;
