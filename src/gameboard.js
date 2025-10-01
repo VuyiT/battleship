@@ -1,3 +1,5 @@
+import { Ship } from "./ships";
+
 export class Gameboard {
     #board;
     constructor() {
@@ -10,9 +12,32 @@ export class Gameboard {
         return this.#board;
     }
 
-    placeShip(start) {
+    placeShip(ship, direction, start) {
         const [startX, startY] = start;
 
         this.#board[startX][startY] = true;
+
+        let end = [];
+        let [endX, endY] = end;
+
+        if (direction === "vertical") {
+            endX = startX;
+        }
+        else {
+            if (direction === "horizontal") {
+                endY = startY;
+            }
+        }
+
+        if (ship instanceof Ship && direction === "vertical") {
+            endY = ship.getLength() - startY;
+            this.#board[endX][endY] = true;
+        }
+        else {
+            if (ship instanceof Ship && direction === "horizontal") {
+                endX = ship.getLength() - startX;
+                this.#board[endX][endY] = true;
+            }
+        }
     }
 }
