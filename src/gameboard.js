@@ -1,12 +1,7 @@
-class Gameboard {
-    #board;
+export class Gameboard {
     constructor() {
-        this.rows = 10;
-        this.cols = 10;
-        this.#board = Array.from({length: this.rows}, () => new Array(this.cols).fill(false));
-    }
-
-    getBoard() {
-        return this.#board;
+        this._rows = 10;
+        this._cols = 10;
+        this._board = Array.from({length: this._rows}, () => new Array(this._cols).fill(false));
     }
 }
