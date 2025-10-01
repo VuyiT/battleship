@@ -9,4 +9,10 @@ export class Gameboard {
     getBoard() {
         return this.#board;
     }
+
+    placeShip(start) {
+        const [startX, startY] = start;
+
+        this.#board[startX][startY] = true;
+    }
 }
