@@ -13,30 +13,66 @@ export class Gameboard {
     }
 
     placeShip(ship, direction, start) {
-        const [startX, startY] = start;
+        const rowDirectionVector = [-1, 0, 1, 0, 1, 0, 1, 0, 1, 0];
+        const colDirectionVector = [0, 1, 0, 1, 0, 1, 0, 1, 0, -1];
 
-        this.#board[startX][startY] = true;
+        const isValid = (row, col) => {
+            if (row < 0 || col < 0 || row >= this._rows || col >= this._cols) {
+                return false;
+            }
+            if (this.#board[row][col] === true) return false;
+            return true;
+        }
+
+        const [startX, startY] = start;
 
         let end = [];
         let [endX, endY] = end;
 
-        if (direction === "vertical") {
-            endX = startX;
-        }
-        else {
-            if (direction === "horizontal") {
-                endY = startY;
-            }
-        }
+        let q = [];
+        q.push([startX, startY]);
+        this.#board[startX][startY] = true;
 
-        if (ship instanceof Ship && direction === "vertical") {
-            endY = ship.getLength() - startY;
-            this.#board[endX][endY] = true;
-        }
-        else {
-            if (ship instanceof Ship && direction === "horizontal") {
-                endX = ship.getLength() - startX;
-                this.#board[endX][endY] = true;
+        while (q.length !== 0) {
+            let currentCell = q[0];
+            let [currentCellX, currentCellY] = currentCell;
+            q.shift();
+
+            if (ship instanceof Ship && direction === "vertical") {
+                endX = startX;
+
+                endY = startY + (ship.getLength() - 1);
+
+                if (currentCellX === endX && currentCellY === endY) return;
+            
+                for (let i = startY; i <= endY; i++) { 
+                    let adjX = startX;
+                    let adjY = currentCellY + colDirectionVector[i];
+                    
+                    if (isValid(adjX, adjY)) {
+                        q.push([adjX, adjY]);
+                        this.#board[adjX][adjY] = true;
+                    }
+                }
+            }
+            else {
+                if (ship instanceof Ship && direction === "horizontal") {
+                    endY = startY;
+
+                    endX = startX + (ship.getLength() - 1);
+
+                    if (currentCellX === endX && currentCellY === endY) return;
+
+                    for (let i = startX; i <= endX; i++) {
+                        let adjX = currentCellX + rowDirectionVector[i];
+                        let adjY = startY;
+
+                        if (isValid(adjX, adjY)) {
+                            q.push([adjX, adjY]);
+                            this.#board[adjX][adjY] = true;
+                        }
+                    }
+                }
             }
         }
     }
