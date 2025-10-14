@@ -28,3 +28,9 @@ test("change [3, 0] to true on the board", () => {
 
     expect(mockBoard.getBoard()[3][0]).toBe(true);
 });
+
+test("change [6, 0] to true on the board", () => {
+    mockBoard.placeShip(mockShip, "horizontal", [0, 0]);
+
+    expect(mockBoard.getBoard()[6][0]).toBe(false);
+});
