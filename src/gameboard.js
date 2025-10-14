@@ -76,4 +76,10 @@ export class Gameboard {
             }
         }
     }
+
+    receiveAttack(target) {
+        let [targetX, targetY] = target;
+        if (this.#board[targetX][targetY] === true) return "hit";
+        else return "missed";
+    }
 }
