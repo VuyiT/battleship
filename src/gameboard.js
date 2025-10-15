@@ -31,7 +31,7 @@ export class Gameboard {
 
         let q = [];
         q.push([startX, startY]);
-        this.#board[startX][startY] = true;
+        this.#board[startX][startY] = ship;
 
         while (q.length !== 0) {
             let currentCell = q[0];
@@ -43,7 +43,7 @@ export class Gameboard {
 
                 endY = startY + (ship.getLength() - 1);
 
-                if (currentCellX === endX && currentCellY === endY) return;
+                if (currentCellX === endX && currentCellY === endY) return ship;
             
                 for (let i = startY; i <= endY; i++) { 
                     let adjX = startX;
@@ -51,7 +51,7 @@ export class Gameboard {
                     
                     if (isValid(adjX, adjY)) {
                         q.push([adjX, adjY]);
-                        this.#board[adjX][adjY] = true;
+                        this.#board[adjX][adjY] = ship;
                     }
                 }
             }
@@ -61,7 +61,7 @@ export class Gameboard {
 
                     endX = startX + (ship.getLength() - 1);
 
-                    if (currentCellX === endX && currentCellY === endY) return;
+                    if (currentCellX === endX && currentCellY === endY) return ship;
 
                     for (let i = startX; i <= endX; i++) {
                         let adjX = currentCellX + rowDirectionVector[i];
@@ -69,7 +69,7 @@ export class Gameboard {
 
                         if (isValid(adjX, adjY)) {
                             q.push([adjX, adjY]);
-                            this.#board[adjX][adjY] = true;
+                            this.#board[adjX][adjY] = ship;
                         }
                     }
                 }
