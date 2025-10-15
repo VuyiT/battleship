@@ -1,29 +1,34 @@
 import { Gameboard } from "../src/gameboard";
 import { Ship } from "../src/ships";
 
+describe("Board and Ship Interaction", () => {
+    let mockBoard;
+    let mockShip;
 
-const mockBoard = new Gameboard();
-const mockShip = new Ship("mockShip", 5);
+    beforeEach(() => {
+        mockBoard = new Gameboard();
+        mockShip = new Ship("mockShip", 5);
+    });
 
-test("change [0, 0] to true on the board", () => {
+    test("change [0, 0] to obj on the board", () => {
     mockBoard.placeShip(mockShip, "vertical", [0, 0]);
 
     expect(mockBoard.getBoard()[0][0]).toBe(mockShip);
 });
 
-test("change [0, 4] to true on the board", () => {
+test("change [0, 4] to obj on the board", () => {
     mockBoard.placeShip(mockShip, "vertical", [0, 0]);
 
     expect(mockBoard.getBoard()[0][4]).toBe(mockShip);
 });
 
-test("change [4, 0] to true on the board", () => {
+test("change [4, 0] to obj on the board", () => {
     mockBoard.placeShip(mockShip, "horizontal", [0, 0]);
 
     expect(mockBoard.getBoard()[4][0]).toBe(mockShip);
 });
 
-test("change [3, 0] to true on the board", () => {
+test("change [3, 0] to obj on the board", () => {
     mockBoard.placeShip(mockShip, "horizontal", [0, 0]);
 
     expect(mockBoard.getBoard()[3][0]).toBe(mockShip);
@@ -52,4 +57,5 @@ test("calling receiveAttack on [4, 4] will return 'missed'", () => {
     mockBoard.placeShip(mockShip, "horizontal", [3, 3]);
 
     expect(mockBoard.receiveAttack([4, 4])).toBe("missed");
+});
 });
