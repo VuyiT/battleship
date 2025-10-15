@@ -79,7 +79,17 @@ export class Gameboard {
 
     receiveAttack(target) {
         let [targetX, targetY] = target;
-        if (this.#board[targetX][targetY] === true) return "hit";
-        else return "missed";
+        let targetContent = this.#board[targetX][targetY];
+
+        if (targetContent instanceof Ship) {
+            let shipOnLocation = targetContent;
+            shipOnLocation.hits();
+            this.#board[targetX][targetY] = "HIT";
+            return "Hit!";
+        }
+        else {
+            this.#board[targetX][targetY] = "MISSED";
+            return "Missed!";
+        }
     }
 }
