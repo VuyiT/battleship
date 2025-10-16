@@ -5,7 +5,6 @@ export class Ship {
         this.#name = name;
         this.#length = length;
         this.numberOfHits = 0;
-        this.sunk = false;
     }
 
     getNameAndLength() {
@@ -21,16 +20,10 @@ export class Ship {
     }
 
     hits() {
-        const hitsScore = this.numberOfHits++;
-        return hitsScore;
+        ++this.numberOfHits;
     }
 
     isSunk() {
-        if (this.#length === this.hits()) {
-            this.sunk = true;
-            return true;
-        }
-        this.sunk = false;
-        return false;
+        return this.numberOfHits >= this.#length;
     }
 }
