@@ -8,12 +8,12 @@ test("increase mockShip.numberOfHits to equal 1", () => {
     expect(mockShip.numberOfHits).toBe(1); 
 });
 
-test("turn mockShip.sunk to true", () => {
-    const mockHitsFn = jest.spyOn(mockShip, "hits");
-    
-    mockHitsFn.mockReturnValue(5);
+test("The ship sinks when the hit count is equal to its length", () => {
+    mockShip.hits();
+    mockShip.hits();
+    mockShip.hits();
+    mockShip.hits();
+    mockShip.hits();
 
-    mockShip.isSunk();
-
-    expect(mockShip.sunk).toBe(true);
+    expect(mockShip.isSunk()).toBe(true);
 });
