@@ -66,4 +66,13 @@ test("mockShip.numberOfHits will be 1", () => {
 
     expect(mockShip.numberOfHits).toBe(1);
 });
+
+test("calling receiveAttack on [0, 0] will return 'Hit and Sunk!'", () => {
+    mockBoard.placeShip(mockShip, "horizontal", [0, 0]);
+    const mockHitsFn = jest.spyOn(mockShip, "isSunk");
+    
+    mockHitsFn.mockReturnValue(5);
+
+    expect(mockBoard.receiveAttack([0, 0])).toBe("Hit and Sunk!");
+});
 });
