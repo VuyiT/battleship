@@ -82,9 +82,13 @@ export class Gameboard {
         let targetContent = this.#board[targetX][targetY];
 
         if (targetContent instanceof Ship) {
-            let shipOnLocation = targetContent;
+            const shipOnLocation = targetContent;
             shipOnLocation.hits();
             this.#board[targetX][targetY] = "HIT";
+            
+            if (shipOnLocation.isSunk()) {
+                return "Hit and Sunk!";
+            }
             return "Hit!";
         }
         else {
